@@ -74,26 +74,24 @@ website:
     right: |
       Licence: [MIT](https://github.com/mcanouil/quarto-badge?tab=MIT-1-ov-file#readme).
 
-brand: _extensions/mcanouil/pastel/brand.yml
+# The preset and any colours live in _brand.yml, which the scaffold writes
+# beside this file.
+brand: _brand.yml
 
 format:
   # Configure the extension format by name. Declaring `html` would replace
   # `atelier-html` rather than configure it, silently dropping the theme, the
   # bundled scripts, and the social-metadata filter.
   atelier-html:
+    # assets/theme.scss stays last, so a repository can still override an accent.
+    # The terminal preset is dark in both bundles, so both lists are needed.
     theme:
       light:
         - brand
-        - _extensions/mcanouil/pastel/pastel.scss
         - assets/theme.scss
       dark:
         - brand
-        - _extensions/mcanouil/pastel/pastel.scss
         - assets/theme.scss
-
-filters:
-  - code-window
-  - gitlink
 
 extensions:
   # Quarto keeps the `website` block out of the metadata it hands to Lua
