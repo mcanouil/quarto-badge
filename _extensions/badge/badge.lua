@@ -296,7 +296,7 @@ end
 --- @return pandoc.RawInline HTML badge element, or an empty inline for non-HTML formats and warning paths
 --- @usage {{< badge key value >}}
 local function badge(args, kwargs, meta)
-  checker:call('badge', args, kwargs)
+  local call_ok = checker:call('badge', args, kwargs)
 
   if not quarto.doc.is_format('html') then
     return pandoc.RawInline('html', '')
@@ -315,7 +315,9 @@ local function badge(args, kwargs, meta)
   local badge_value = #args > 1 and str.stringify(args[2]) or ''
 
   if str.is_empty(badge_key) then
-    log.log_warning(EXTENSION_NAME, 'Badge shortcode requires a key as the first argument.')
+    if call_ok then
+      log.log_warning(EXTENSION_NAME, 'Badge shortcode requires a key as the first argument.')
+    end
     return pandoc.RawInline('html', '')
   end
 

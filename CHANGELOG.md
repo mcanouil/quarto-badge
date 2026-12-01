@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Bug Fixes
+
+- fix: Report a missing key in the `badge` shortcode once. The shortcode no longer adds a second warning to the schema check message.
+
+### Build
+
+- build: Update the vendored schema check modules.
+
 ## 3.0.1 (2026-11-17)
 
 ### Bug Fixes
