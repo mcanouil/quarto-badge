@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 3.0.2 (2026-12-01)
+
 ### Bug Fixes
 
 - fix: Report a missing key in the `badge` shortcode once. The shortcode no longer adds a second warning to the schema check message.
