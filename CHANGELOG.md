@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- feat: Add the `enabled` option to turn the extension off on a page.
+
 ## 3.0.2 (2026-12-01)
 
 ### Bug Fixes
