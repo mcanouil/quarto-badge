@@ -23,7 +23,8 @@ local check = require(quarto.utils.resolve_path('_vendor/quarto-lua-modules/sche
 --- two vendored sources stay independent of where the other was placed.
 ---
 --- The extension contributes a shortcode and no filter, so the check runs from
---- the shortcode handler. There is nowhere else it could run.
+--- the shortcode handler. `check.shortcode` reads the options on the first call
+--- and keeps the handler idle when `enabled` is `false`.
 ---
 --- A schema that cannot be read is reported by the module as an error and the
 --- render carries on: a configuration file must not stop a document.
@@ -352,5 +353,5 @@ end
 --- Defines the shortcode available to Quarto for processing.
 --- @type table<string, function>
 return {
-  ['badge'] = badge
+  ['badge'] = check.shortcode(checker, badge)
 }

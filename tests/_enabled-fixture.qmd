@@ -1,0 +1,13 @@
+---
+title: "Enabled fixture"
+format: html
+extensions:
+  badge:
+    badges:
+      - key: stable
+        colour: springgreen
+---
+
+Inline context: version {{< badge stable "1.2.3" >}} here.
+
+{{< badge stable "4.5.6" >}}

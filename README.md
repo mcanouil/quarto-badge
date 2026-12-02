@@ -14,6 +14,17 @@ This will install the extension under the `_extensions` subdirectory.
 
 If you're using version control, you will want to check in this directory.
 
+## Turning the extension off
+
+Set `enabled: false` under `extensions.badge` in the front matter of a page.
+The `badge` shortcode then returns nothing on that page.
+
+```yaml
+extensions:
+  badge:
+    enabled: false
+```
+
 ## Documentation
 
 The full documentation lives at <https://m.canouil.dev/quarto-badge/>: every option, the validation rules, and each feature rendered.
