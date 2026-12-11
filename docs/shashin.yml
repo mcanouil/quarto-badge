@@ -1,0 +1,25 @@
+version: 1
+root: ..
+build: _samples
+output: assets/gallery
+base-path: "/quarto-badge"
+inputs:
+  - _samples
+  - ../_extensions/badge
+  - _scripts/capture.sh
+  - _scripts/render-samples.sh
+  - _scripts/sync-extension.sh
+shots:
+  - name: badge-html-light
+    source: _output/badge.html
+    kind: html
+    viewport: {width: 1280, height: 800}
+  - name: badge-html-dark
+    source: _output/badge.html
+    kind: html
+    scheme: dark
+    viewport: {width: 1280, height: 800}
+  - name: badge-html-close
+    source: _output/badge.html
+    kind: html
+    viewport: {width: 640, height: 400}

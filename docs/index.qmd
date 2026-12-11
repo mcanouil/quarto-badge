@@ -10,6 +10,7 @@ page-layout: full
 title-block-style: none
 toc: false
 anchor-sections: false
+lightbox: auto
 ---
 
 ::: {.atelier-landing}
@@ -61,6 +62,23 @@ Install it from your editor with [Quarto Wizard](https://m.canouil.dev/quarto-wi
 :::
 
 :::
+
+## See it in each format
+
+The sample is a short set of release notes, rendered with plain Quarto HTML.
+The badges follow the light and dark schemes and stay readable in both.
+
+::: {layout-ncol=3}
+
+![Release notes with status badges in a heading and a list, light scheme](assets/gallery/badge-html-light.png){group="html" fig-alt="Release notes page in the light scheme, with a green badge in a heading, green, gold, purple and orange badges beside four list items, and a blue release badge with a tag icon in the next heading." width="1280" height="800" loading="lazy"}
+
+![The same page in the dark scheme](assets/gallery/badge-html-dark.png){group="html" fig-alt="The same release notes page in the dark scheme, with every badge still readable on the dark background." width="1280" height="800" loading="lazy"}
+
+![A close-up of the same page](assets/gallery/badge-html-close.png){group="html" fig-alt="A close-up of the release notes page, showing the green badge in the Status heading and the first list items with their badges." width="640" height="400" loading="lazy"}
+
+:::
+
+Other output formats drop the badge and keep the surrounding text, so they have nothing to show.
 
 Documentation carries a lot of small status signals: which release a feature landed in, what is still experimental, what is deprecated and kept only for compatibility.
 Written as prose they are easy to miss, and written as ad hoc HTML spans they drift apart the moment there is more than one page.
