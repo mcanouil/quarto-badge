@@ -1,0 +1,48 @@
+---
+title: "Release notes"
+subtitle: "Badges mark the version and the status of each feature"
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    respect-user-color-scheme: true
+    format-links: false
+    toc: false
+filters:
+  - badge
+extensions:
+  badge:
+    badges:
+      - key: stable
+        colour: springgreen
+      - key: beta
+        colour: gold
+      - key: experimental
+        class: bg-info
+      - key: deprecated
+        class: bg-warning
+      - key: release
+        colour: dodgerblue
+        icon: tag
+        href: https://github.com/mcanouil/quarto-badge/releases/tag/{{value}}
+        target: _blank
+        title: "Open release {{value}} in a new tab"
+      - key: note
+---
+
+## Status {{< badge stable "2.5.0" >}}
+
+Each kind of badge is defined once and written as a shortcode wherever the label belongs, including in a heading.
+
+- Faster rendering: {{< badge stable "2.5.0" >}}
+- New table layout: {{< badge beta "2.6.0-beta1" >}}
+- Live preview: {{< badge experimental alpha >}}
+- Old export option: {{< badge deprecated "1.0.0" >}}
+
+## Links and icons {{< badge release "2.5.0" >}}
+
+A badge can link to a page, carry an icon and show a tooltip.
+
+- Latest release: {{< badge release "2.5.0" >}}
+- Notes for this release: {{< badge note "2.5.0" >}}
