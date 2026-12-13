@@ -13,13 +13,13 @@ shots:
   - name: badge-html-light
     source: _output/badge.html
     kind: html
-    viewport: {width: 1280, height: 800}
+    viewport: {width: 1280, height: 640}
   - name: badge-html-dark
     source: _output/badge.html
     kind: html
     scheme: dark
-    viewport: {width: 1280, height: 800}
+    viewport: {width: 1280, height: 640}
   - name: badge-html-close
     source: _output/badge.html
     kind: html
-    viewport: {width: 640, height: 400}
+    viewport: {width: 640, height: 420}

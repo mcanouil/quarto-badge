@@ -70,11 +70,11 @@ The badges follow the light and dark schemes and stay readable in both.
 
 ::: {layout-ncol=3}
 
-![Release notes with status badges in a heading and a list, light scheme](assets/gallery/badge-html-light.png){group="html" fig-alt="Release notes page in the light scheme, with a green badge in a heading, green, gold, purple and orange badges beside four list items, and a blue release badge with a tag icon in the next heading." width="1280" height="800" loading="lazy"}
+![Release notes with status badges in a heading and a list, light scheme](assets/gallery/badge-html-light.png){group="html" fig-alt="Release notes page in the light scheme, with a green badge in a heading, green, gold, purple and orange badges beside four list items, a blue release badge with a tag icon in the next heading, and two list items with a small blue release badge and a dark grey note badge." width="1280" height="640" loading="lazy"}
 
-![The same page in the dark scheme](assets/gallery/badge-html-dark.png){group="html" fig-alt="The same release notes page in the dark scheme, with every badge still readable on the dark background." width="1280" height="800" loading="lazy"}
+![The same page in the dark scheme](assets/gallery/badge-html-dark.png){group="html" fig-alt="The same release notes page in the dark scheme, where the experimental badge turns blue, the deprecated badge amber and the note badge white, and every badge stays readable on the dark background." width="1280" height="640" loading="lazy"}
 
-![A close-up of the same page](assets/gallery/badge-html-close.png){group="html" fig-alt="A close-up of the release notes page, showing the green badge in the Status heading and the first list items with their badges." width="640" height="400" loading="lazy"}
+![A close-up of the same page](assets/gallery/badge-html-close.png){group="html" fig-alt="A close-up of the release notes page, showing the green badge in the Status heading and the four list items with their green, gold, purple and orange badges." width="640" height="420" loading="lazy"}
 
 :::
 
