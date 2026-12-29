@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: Keep the table of contents link of a heading that holds a badge with an `href`. (#6)
+
 ## 3.1.0 (2026-12-02)
 
 - feat: Add the `enabled` option to turn the extension off on a page.

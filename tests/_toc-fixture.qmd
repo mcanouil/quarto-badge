@@ -1,0 +1,35 @@
+---
+title: "Table of contents fixture"
+format:
+  html:
+    toc: true
+  revealjs:
+    toc: true
+    output-file: _toc-fixture-slides.html
+extensions:
+  badge:
+    badges:
+      - key: linked
+        colour: springgreen
+        icon: tag
+        href: "https://example.com/?a=1&v={{value}}"
+        target: _blank
+      - key: plain
+        class: bg-info
+        title: "About {{value}}"
+      - key: malformed
+        class: bg-info
+        href: "not a url"
+---
+
+## {{< badge linked 1.0 >}} Linked heading {#linked}
+
+Text.
+
+## Plain heading {{< badge plain 'a <b> & "c"' >}} {#plain}
+
+Text.
+
+## {{< badge malformed 2.0 >}} Malformed heading {#malformed}
+
+Text.
