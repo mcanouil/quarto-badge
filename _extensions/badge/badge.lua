@@ -216,7 +216,7 @@ local function build_badge(badge_config, badge_value)
         warned_invalid_urls[resolved_href] = true
       end
     else
-      --- @type table<integer, table> Name and value pairs, to keep the order stable
+      --- @type table<integer, table> Name and value pairs
       local link_attributes = {}
 
       if not str.is_empty(badge_config['target']) then
@@ -243,7 +243,7 @@ local function build_badge(badge_config, badge_value)
   end
 
   -- Optional inline background-colour style.
-  --- @type table<integer, table> Name and value pairs, to keep the order stable
+  --- @type table<integer, table> Name and value pairs
   local badge_attributes = {}
   local colour_value = badge_config['colour'] or badge_config['color']
   if not str.is_empty(colour_value) then
