@@ -177,31 +177,32 @@ local function substitute_value(template, value)
   return replaced
 end
 
---- Build the HTML for the badge content, escaping all user-supplied values.
+--- Build the badge as native Pandoc inlines.
+--- Pandoc escapes the text and the attributes, and removes a native link from
+--- the table of contents entry of a heading, which it cannot do for raw HTML.
 --- @param badge_config table Resolved badge configuration
 --- @param badge_value string Raw badge value to display
---- @return string HTML markup for the badge
-local function build_badge_html(badge_config, badge_value)
+--- @return pandoc.Span Badge element
+local function build_badge(badge_config, badge_value)
   --- @type string Optional CSS class list from configuration
   local css_class = ''
   if not str.is_empty(badge_config['class']) then
     css_class = str.stringify(badge_config['class'])
   end
 
-  --- @type string Optional icon name (Bootstrap icons) prepended to value
-  local icon_html = ''
+  --- @type pandoc.Inlines Badge body: optional Bootstrap icon, then the value
+  local content = pandoc.Inlines({})
   if not str.is_empty(badge_config['icon']) then
     local icon_name = str.stringify(badge_config['icon'])
-    icon_html = '<i class="bi bi-' .. str.escape_attribute(icon_name) ..
-      '" aria-hidden="true"></i> '
+    content:insert(pandoc.RawInline(
+      'html',
+      '<i class="bi bi-' .. str.escape_attribute(icon_name) .. '" aria-hidden="true"></i>'
+    ))
+    content:insert(pandoc.Space())
   end
+  content:insert(pandoc.Str(badge_value))
 
-  --- @type string Escaped badge value for safe HTML insertion
-  local escaped_value = str.escape_html(badge_value)
-  --- @type string Full inner HTML for the badge body
-  local inner_html = icon_html .. escaped_value
-
-  -- Optional href: wrap inner content in an anchor.
+  -- Optional href: wrap the content in a link.
   if not str.is_empty(badge_config['href']) then
     local href_template = str.stringify(badge_config['href'])
     local resolved_href = substitute_value(href_template, badge_value)
@@ -215,16 +216,15 @@ local function build_badge_html(badge_config, badge_value)
         warned_invalid_urls[resolved_href] = true
       end
     else
-      local anchor_attrs = 'href="' .. str.escape_attribute(resolved_href) ..
-        '" class="quarto-badge-href"'
+      --- @type table<integer, table> Name and value pairs, to keep the order stable
+      local link_attributes = {}
 
       if not str.is_empty(badge_config['target']) then
         local target_value = str.stringify(badge_config['target'])
         if ALLOWED_TARGETS[target_value] then
-          anchor_attrs = anchor_attrs ..
-            ' target="' .. str.escape_attribute(target_value) .. '"'
+          link_attributes[#link_attributes + 1] = {'target', target_value}
           if target_value == '_blank' then
-            anchor_attrs = anchor_attrs .. ' rel="noopener noreferrer"'
+            link_attributes[#link_attributes + 1] = {'rel', 'noopener noreferrer'}
           end
         else
           log.log_warning(
@@ -236,18 +236,20 @@ local function build_badge_html(badge_config, badge_value)
         end
       end
 
-      inner_html = '<a ' .. anchor_attrs .. '>' .. inner_html .. '</a>'
+      content = pandoc.Inlines({
+        pandoc.Link(content, resolved_href, '', pandoc.Attr('', {'quarto-badge-href'}, link_attributes))
+      })
     end
   end
 
   -- Optional inline background-colour style.
-  local style_attr = ''
+  --- @type table<integer, table> Name and value pairs, to keep the order stable
+  local badge_attributes = {}
   local colour_value = badge_config['colour'] or badge_config['color']
   if not str.is_empty(colour_value) then
     local colour_string = str.stringify(colour_value)
     if is_valid_colour(colour_string) then
-      style_attr = 'style="background-color: ' ..
-        str.escape_attribute(colour_string) .. ';" '
+      badge_attributes[#badge_attributes + 1] = {'style', 'background-color: ' .. colour_string .. ';'}
     else
       if not warned_invalid_colours[colour_string] then
         log.log_warning(
@@ -265,25 +267,22 @@ local function build_badge_html(badge_config, badge_value)
   -- no class and no colour gets the page colours in reverse from `badge.css`.
   -- The `text-bg-*` classes are not used, because some themes compile them
   -- with white text on a light grey.
-  if css_class == '' and style_attr == '' then
+  if css_class == '' and #badge_attributes == 0 then
     css_class = 'quarto-badge-default'
   end
 
   -- Optional title tooltip.
-  local title_attr = ''
   if not str.is_empty(badge_config['title']) then
     local title_value = str.stringify(badge_config['title'])
-    local resolved_title = substitute_value(title_value, badge_value)
-    title_attr = 'title="' .. str.escape_attribute(resolved_title) .. '" '
+    badge_attributes[#badge_attributes + 1] = {'title', substitute_value(title_value, badge_value)}
   end
 
-  return '<span class="badge rounded-pill quarto-badge ' ..
-    str.escape_attribute(css_class) .. '" ' ..
-    style_attr ..
-    title_attr ..
-    '>' ..
-    inner_html ..
-    '</span>'
+  local classes = pandoc.List({'badge', 'rounded-pill', 'quarto-badge'})
+  for class in css_class:gmatch('%S+') do
+    classes:insert(class)
+  end
+
+  return pandoc.Span(content, pandoc.Attr('', classes, badge_attributes))
 end
 
 --- Badge shortcode handler.
@@ -294,7 +293,7 @@ end
 --- @param args table Array of positional arguments (badge key and value)
 --- @param kwargs table Table of named keyword arguments, read only by the schema check
 --- @param meta table Document metadata containing badge definitions
---- @return pandoc.RawInline HTML badge element, or an empty inline for non-HTML formats and warning paths
+--- @return pandoc.Span|pandoc.RawInline Badge element, or an empty raw inline for non-HTML formats and warning paths
 --- @usage {{< badge key value >}}
 local function badge(args, kwargs, meta)
   local call_ok = checker:call('badge', args, kwargs)
@@ -346,7 +345,7 @@ local function badge(args, kwargs, meta)
     return pandoc.RawInline('html', '')
   end
 
-  return pandoc.RawInline('html', build_badge_html(match, badge_value))
+  return build_badge(match, badge_value)
 end
 
 --- Module export table.

@@ -89,11 +89,6 @@ Written as `### {{{< badge stable "2.5.0" >}}} A stable feature {#a-stable-featu
 The explicit identifier is worth setting.
 Quarto derives a heading's automatic identifier before it expands shortcodes, so a heading left to itself gets a long hexadecimal identifier standing for the badge.
 
-::: {.callout-caution}
-A badge with an `href` breaks the table of contents link of the heading it sits in.
-The heading above uses `stable`, which has no link, for that reason.
-:::
-
 ## Document-level overrides
 
 This page's front matter carries an `extensions.badge.overrides` block:

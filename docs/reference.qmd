@@ -140,10 +140,5 @@ Styling hooks:
 
 - HTML output formats only. Everywhere else the shortcode renders as an empty inline, and the surrounding text is untouched.
 - `icon` needs a format that ships [Bootstrap Icons](https://icons.getbootstrap.com), which Quarto's HTML formats do.
-- A badge in a heading is hidden wherever that heading's text is reused in navigation: the extension's stylesheet sets `display: none` on `.quarto-badge` inside a `.nav-link`, so the sidebar and table of contents show the heading text alone.
+- A badge in a heading is hidden wherever that heading's text is reused in navigation: the extension's stylesheet sets `display: none` on `.quarto-badge` inside a `.nav-link`, so the sidebar and table of contents show the heading text alone. Reveal.js has no `.nav-link`, so its table of contents slide shows the badge, without its link.
 - A heading containing a badge gets an automatic identifier built from the unexpanded shortcode, which reads as a long hexadecimal string. Give such a heading an explicit `{#id}` to keep its permalink readable.
-
-::: {.callout-caution}
-A badge with an `href` inside a heading breaks that heading's table of contents link.
-Use a badge without `href` in headings.
-:::
