@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- fix: A wrong option no longer makes Quarto 2 end with an error. Both versions of Quarto now show a warning and write the page.
+
 ## 3.2.0 (2026-12-29)
 
 - fix: Keep the table of contents link of a heading that holds a badge with an `href`. (#6)
