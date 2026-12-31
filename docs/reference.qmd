@@ -73,6 +73,29 @@ An empty `class: ""` counts as no class, so a badge with `class: ""` and no `col
 To change the default look from your own stylesheet, target `.quarto-badge-default`.
 A rule on `.quarto-badge` alone does not override it, because the extension stylesheet loads after the theme.
 
+::: {.callout-note}
+If you define a badge in the front matter of a document, Quarto 2 reads each value as Markdown.
+Then `_blank` in `target`, and `{{value}}` in `href` or `title`, can give a `Q-1-20` warning.
+The warning is harmless, because the badge gets the correct value.
+
+To prevent the warning in front matter, put a backslash before each underscore and brace.
+This form gives the same result on Quarto 1 and Quarto 2:
+
+```yaml
+extensions:
+  badge:
+    badges:
+      - key: release
+        href: https://github.com/mcanouil/quarto-badge/releases/tag/\{\{value\}\}
+        target: \_blank
+        title: 'Open release \{\{value\}\} in a new tab'
+```
+
+Do not put this form in double quotation marks, because YAML reads a backslash there as an escape character.
+Do not use this form in `_quarto.yml`.
+Quarto 2 does not read the values in that file as Markdown, so the backslashes stay in the badge.
+:::
+
 ### Document-level overrides
 
 `extensions.badge.overrides` redefines project-level badges for a single document.
